@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raissa ❤️ Kauan</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial;
+background: linear-gradient(#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+/* TELA SENHA */
+#senhaTela{
+position:fixed;
+width:100%;
+height:100%;
+background:#ff4d6d;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* CARTA */
+#carta{
+display:none;
+margin:30px;
+background:white;
+color:#ff4d6d;
+padding:20px;
+border-radius:15px;
+opacity:0;
+transition:0.5s;
+}
+
+/* ANIMAÇÃO ENTRADA */
+header{
+padding:40px;
+opacity:0;
+animation: aparecer 2s forwards;
+}
+
+@keyframes aparecer{
+to{opacity:1;}
+}
+
+/* GALERIA */
+.galeria{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+padding:20px;
+}
+
+.galeria img{
+width:90%;
+max-width:250px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.galeria img:hover{
+transform:scale(1.05);
+}
+
+/* QUIZ */
+.quiz{
+background:white;
+color:#333;
+margin:30px;
+padding:20px;
+border-radius:15px;
+}
+
+/* ANIMAÇÃO CORAÇÕES */
+@keyframes subir{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-200px); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA SENHA -->
+<div id="senhaTela">
+<h1>Área secreta 💖</h1>
+<p>Digite uma data muito especial...</p>
+<input type="password" id="senha">
+<button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<header>
+<h1>Raissa ❤️ Kauan</h1>
+<p>Desde 26/12/2023</p>
+<p>"Você é a resposta das minhas orações."</p>
+<p id="tempo"></p>
+</header>
+
+<h2>Nosso Álbum 📸</h2>
+
+<div class="galeria">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+</div>
+
+<button onclick="abrirCarta()">Abrir Carta 💌</button>
+
+<div id="carta">
+<h2>Para você Raissa ❤️</h2>
+<p>
+Raissa, você é o melhor presente que a vida me deu.
+Desde 26/12/2023 minha vida mudou completamente.
+Quero viver muitos sonhos com você e te fazer feliz todos os dias.
+Eu te amo ❤️
+</p>
+</div>
+
+<div class="quiz">
+<h2>Quiz sobre nós 🎮</h2>
+
+<p>Quem mais se arruma dos 2?</p>
+<button onclick="alert('Raissa ❤️')">Responder</button>
+
+<p>Onde compraram o último lanche?</p>
+<button onclick="alert('Brabus Burguer 🍔')">Responder</button>
+
+<p>Quem é mais ciumento?</p>
+<button onclick="alert('Kauan 😅')">Responder</button>
+
+<p>Momento inesquecível?</p>
+<button onclick="alert('O dia que nos conhecemos / 26-12-2023 ❤️')">Responder</button>
+
+<p>Onde foi o primeiro lugar que vocês saíram?</p>
+<button onclick="alert('Mix Açaí 🍧')">Responder</button>
+
+<p>Qual música vocês colocam nos primeiros story?</p>
+<button onclick="alert('Nocaute ❤️')">Responder</button>
+
+</div>
+
+<audio id="musica" loop controls>
+<source src="musica.mp3">
+</audio>
+
+<script>
+
+/* SENHA */
+function verificarSenha(){
+const senha = document.getElementById("senha").value.trim();
+
+if(senha === "29/10/2009"){
+
+mostrarCoracoes();
+document.getElementById("musica").play();
+
+setTimeout(()=>{
+document.getElementById("senhaTela").style.display="none";
+},2000);
+
+}else{
+alert("Senha incorreta 😢");
+}
+}
+
+/* CORAÇÕES */
+function mostrarCoracoes(){
+
+for(let i=0;i<30;i++){
+
+const coracao = document.createElement("div");
+
+coracao.innerHTML = "❤️";
+coracao.style.position = "fixed";
+coracao.style.left = Math.random()*100 + "vw";
+coracao.style.top = Math.random()*100 + "vh";
+coracao.style.fontSize = "30px";
+coracao.style.animation = "subir 2s linear";
+
+document.body.appendChild(coracao);
+
+setTimeout(()=>{
+coracao.remove();
+},2000);
+
+}
+}
+
+/* CARTA */
+function abrirCarta(){
+const carta = document.getElementById("carta");
+carta.style.display="block";
+
+setTimeout(()=>{
+carta.style.opacity="1";
+},50);
+}
+
+/* CONTADOR */
+const inicio = new Date("2023-12-26");
+
+function atualizarTempo(){
+const hoje = new Date();
+const diff = hoje - inicio;
+const dias = Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("tempo").innerHTML =
+"Estamos juntos há " + dias + " dias ❤️";
+}
+
+atualizarTempo();
+setInterval(atualizarTempo,1000);
+
+</script>
+
+</body>
+</html>
